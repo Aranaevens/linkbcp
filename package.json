@@ -1,0 +1,16 @@
+{
+  "name": "BCP PDF retriever",
+  "version": "1.0.0",
+  "description": "BCP PDF maker",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Nicolas Eisenberg",
+  "devDependencies": {
+    "electron": "^38.2.1",
+    "pdfkit": "^0.17.2",
+    "then-request": "^6.0.2"
+  }
+}
