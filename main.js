@@ -1,12 +1,10 @@
 const {app, BrowserWindow} = require('electron')
 var request = require('then-request')
 const {execSync} = require('child_process')
-const PDFDocument = require('pdfkit')
 const {createWriteStream} = require("node:fs");
-const doc = new PDFDocument()
+const { jsPDF } = require("jspdf"); // will automatically load the node version
 
-let stream = createWriteStream("BCP.pdf")
-doc.pipe(stream)
+const doc = new jsPDF();
 
 const createWindow = (asc) => {
     const win = new BrowserWindow({
@@ -57,6 +55,16 @@ app.whenReady().then(() => {
                     headers: {
                         "client-id": "web-app",
                         "Authorization": "Bearer " + localStor,
+                        "env": "bcp",
+                        "origin": "https://www.bestcoastpairings.com",
+                        "priority": "u=1, i",
+                        "referer": "https://www.bestcoastpairings.com/",
+                        "sec-ch-ua": "\"Chromium\";v=\"140\", \"Not=A?Brand\";v=\"24\", \"Brave\";v=\"140\"",
+                        "sec-ch-ua-mobile": "?0",
+                        "sec-ch-ua-platform": "Windows",
+                        "sec-fetch-mode": "cors",
+                        "sec-fetch-site": "same-site",
+                        "sec-gpc": "1",
                         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36"
                     }
                 }).done(function (res) {
@@ -66,22 +74,22 @@ app.whenReady().then(() => {
                     console.log(i)
                     if (i === json_body.active.length - 1) {
                         console.log("last")
-                        for (let [tName, tArr] of team_Json) {
+                        for (let [tName, tArr] of team_Json.entries()) {
                             console.log(tName)
                             doc.text(tName, {align: "center"})
                             doc.addPage()
                             for (let tPlayer of tArr) {
-                                doc.text(tPlayer.firstName, {align: "center"})
-                                doc.text(tPlayer.lastName, {align: "center"})
-                                doc.text(tPlayer.list)
+                                doc.text(tPlayer.firstName,10, 10, {align: "center"})
+                                doc.text(tPlayer.lastName, 10,30, {align: "center"})
+                                doc.text(tPlayer.list, 10, 10)
                             }
                         }
-                        doc.end()
+                        doc.save("./bcp.pdf")
                     }
                 })
                 //}, Math.floor(Math.random() * 1501))
 
-                await new Promise(resolve => setTimeout(resolve, 500 + Math.floor(Math.random() * 10001)))
+                await new Promise(resolve => setTimeout(resolve, 700 + Math.floor(Math.random() * 12001)))
 
             }
 

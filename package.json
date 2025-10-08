@@ -10,6 +10,7 @@
   "author": "Nicolas Eisenberg",
   "devDependencies": {
     "electron": "^38.2.1",
+    "jspdf": "^3.0.3",
     "pdfkit": "^0.17.2",
     "then-request": "^6.0.2"
   }
